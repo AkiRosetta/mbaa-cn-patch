@@ -13,7 +13,7 @@ Assert-Payload $packageRoot $manifest | Out-Null
 $state = Get-InstallState $targetRoot $manifest
 
 if ($state.status -eq "steam-original") {
-    Write-Host "MBAA Chinese Patch Stable v1.1.5 is not installed; the Steam-original runtime is already present."
+    Write-Host "MBAA Chinese Patch Stable v1.2.0 is not installed; the Steam-original runtime is already present."
     exit 0
 }
 if ($state.status -ne "installed") {
@@ -30,7 +30,7 @@ if ($null -eq $installBackup) {
     throw "No verified Steam-original backup from this release was found. The patch was not changed. Use Steam file verification to recover the original runtime."
 }
 if ($VerifyOnly) {
-    Write-Host "MBAA Chinese Patch Stable v1.1.5 is eligible for restoration to the complete Steam-original runtime."
+    Write-Host "MBAA Chinese Patch Stable v1.2.0 is eligible for restoration to the complete Steam-original runtime."
     Write-Host "Restore source: $($installBackup.root)"
     exit 0
 }
@@ -95,8 +95,8 @@ try {
         $recordEntry = @($installBackup.record.files | Where-Object { $_.name -eq $name })
         $source = Join-Path $installBackup.root $name
         $target = Join-Path $targetRoot $name
-        Replace-VerifiedFile $source $target $descriptor.sha256 $recordEntry[0].original_sha256 "Restore $name"
         [void]$changed.Add($entry)
+        Replace-VerifiedFile $source $target $descriptor.sha256 $recordEntry[0].original_sha256 "Restore $name"
         $record.changed_files = @($changed | ForEach-Object { $_.name })
         Write-JsonFile $recordPath $record
     }
@@ -122,12 +122,12 @@ try {
         try {
             if ((Get-Sha256 $target) -eq $recordEntry[0].original_sha256.ToLowerInvariant()) {
                 Replace-VerifiedFile $backup $target $recordEntry[0].original_sha256 $descriptor.sha256 "Uninstall rollback $name"
-                $record.rollback += "$name:restored"
+                $record.rollback += "${name}:restored"
             } else {
-                $record.rollback += "$name:skipped-unexpected-current-hash"
+                $record.rollback += "${name}:skipped-unexpected-current-hash"
             }
         } catch {
-            $record.rollback += "$name:rollback-error:$($_.Exception.Message)"
+            $record.rollback += "${name}:rollback-error:$($_.Exception.Message)"
         }
     }
     $record.status = "restore-failed"
@@ -151,4 +151,4 @@ try {
 } catch {
     Write-Warning "Steam-original restoration succeeded, but the original backup was kept: $($installBackup.root)"
 }
-Write-Host "MBAA Chinese Patch Stable v1.1.5 was restored to the Steam-original runtime successfully."
+Write-Host "MBAA Chinese Patch Stable v1.2.0 was restored to the Steam-original runtime successfully."

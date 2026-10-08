@@ -8,6 +8,7 @@ $packageRoot = $PSScriptRoot
 . (Join-Path $packageRoot "common.ps1")
 
 $manifest = Get-PatchManifest $packageRoot
+Assert-RuntimeCodePage
 $targetRoot = Resolve-GameRoot $packageRoot $GameRoot
 Assert-Payload $packageRoot $manifest | Out-Null
 $state = Get-InstallState $targetRoot $manifest
@@ -17,7 +18,7 @@ if ($state.status -eq "installed") {
     if ($null -eq $existingBackup) {
         throw "The complete Chinese payload is present but no verified Steam-original backup from this release was found. Refusing to claim that it can be uninstalled safely."
     }
-    Write-Host "MBAA Chinese Patch Stable v1.1.5 is already installed."
+    Write-Host "MBAA Chinese Patch Stable v1.2.0 is already installed."
     Write-Host "Verified Steam-original backup: $($existingBackup.root)"
     exit 0
 }
@@ -31,7 +32,7 @@ if ($state.status -ne "steam-original") {
     throw "Refusing to overwrite an old patch, a mixed state, or unknown files. Use Steam file verification before retrying."
 }
 if ($VerifyOnly) {
-    Write-Host "MBAA Chinese Patch Stable v1.1.5 is eligible for installation from the complete Steam-original runtime."
+    Write-Host "MBAA Chinese Patch Stable v1.2.0 is eligible for installation from the complete Steam-original runtime."
     exit 0
 }
 
@@ -91,8 +92,8 @@ try {
         $descriptor = Get-InstallPayloadDescriptor $entry
         $payload = Join-Path $packageRoot $descriptor.path
         $target = Join-Path $targetRoot $name
-        Replace-VerifiedFile $payload $target $state.actual_hashes[$name] $descriptor.sha256 "Install $name"
         [void]$changed.Add($entry)
+        Replace-VerifiedFile $payload $target $state.actual_hashes[$name] $descriptor.sha256 "Install $name"
         $record.changed_files = @($changed | ForEach-Object { $_.name })
         Write-JsonFile $recordPath $record
     }
@@ -116,12 +117,12 @@ try {
         try {
             if ((Get-Sha256 $target) -eq $descriptor.sha256.ToLowerInvariant()) {
                 Replace-VerifiedFile $backup $target $descriptor.sha256 $state.actual_hashes[$name] "Install rollback $name"
-                $record.rollback += "$name:restored"
+                $record.rollback += "${name}:restored"
             } else {
-                $record.rollback += "$name:skipped-unexpected-current-hash"
+                $record.rollback += "${name}:skipped-unexpected-current-hash"
             }
         } catch {
-            $record.rollback += "$name:rollback-error:$($_.Exception.Message)"
+            $record.rollback += "${name}:rollback-error:$($_.Exception.Message)"
         }
     }
     $record.status = "install-failed"
@@ -132,5 +133,5 @@ try {
 $record.status = "installed"
 $record.installed_at = (Get-Date).ToString("o")
 Write-JsonFile $recordPath $record
-Write-Host "MBAA Chinese Patch Stable v1.1.5 installed successfully."
+Write-Host "MBAA Chinese Patch Stable v1.2.0 installed successfully."
 Write-Host "Verified Steam-original backup: $backupRoot"

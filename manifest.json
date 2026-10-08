@@ -1,11 +1,11 @@
 ﻿{
   "schema_version": 4,
-  "release_id": "mbaa-cn-stable-v1-1-5",
-  "release_version": "1.1.5",
-  "release_title": "MBAA 汉化补丁 稳定版 v1.1.5",
+  "release_id": "mbaa-cn-stable-v1-2-0",
+  "release_version": "1.2.0",
+  "release_title": "MBAA 汉化补丁 稳定版 v1.2.0",
   "game": "MELTY BLOOD Actress Again Current Code (Steam)",
   "payload_directory": "payload",
-  "backup_directory_prefix": "MBAA_CN_Stable_v1_1_5_",
+  "backup_directory_prefix": "MBAA_CN_Stable_v1_2_0_",
   "install_mode": "install only from the complete Steam-original runtime",
   "uninstall_mode": "restore the verified Steam-original backup created during installation",
   "install_profile": {
@@ -30,15 +30,15 @@
       "name": "0004.p",
       "install_payload": {
         "path": "payload/0004.p",
-        "sha256": "fe88b2bc0b8e1727a2a57b92ca4c33a732f2b0b3f2969ccec5093515a4c60f14",
-        "bytes": 5117369
+        "sha256": "a05860fac585aa9f9c281f2ad8dd32a9da8435a329a57e6ca72beae5a3917c21",
+        "bytes": 5115467
       }
     },
     {
       "name": "0007.p",
       "install_payload": {
         "path": "payload/0007.p",
-        "sha256": "6405f63c62fb6389535ce830b9e525a90f12b08c51ba61089b8f565c13cfdc00",
+        "sha256": "c21c87347fb81884076802d6261bc8f236322946148fec9ddc6d27a66f4e87c1",
         "bytes": 64514608
       }
     },
@@ -80,7 +80,10 @@
     "zepia_name_translation_fix": true,
     "akaakiha_ending_byte_alignment_fix": true,
     "nechaos_ending_byte_alignment_fix": true,
-    "story_carrier_reassignments": 1
+    "story_carrier_reassignments": 1,
+    "steam_network_information_gbk_values": 126,
+    "steam_network_information_font": "SimSun",
+    "warakia_name_correction_occurrences": 2
   },
   "story_name_correction_audit": [
     {
@@ -2056,12 +2059,12 @@
     ]
   },
   "source_release": {
-    "release_id": "mbaa-cn-stable-v1-1-4",
-    "release_version": "1.1.4",
+    "release_id": "mbaa-cn-stable-v1-1-5",
+    "release_version": "1.1.5",
     "payload_sha256": {
       "0003.p": "9c1ccee984f7bc45fcfe6baa7301890fd4092b3e0c07bc006c34e533c4e23dfd",
-      "0004.p": "762f0738b0c8d73a1c7d6b54c82683a2385f9fc9f31f7a52a28775416dd539d1",
-      "0007.p": "91cfb6cb54d88c023db502a0c60363d59167e94d2563099f77a870c6983ae937",
+      "0004.p": "fe88b2bc0b8e1727a2a57b92ca4c33a732f2b0b3f2969ccec5093515a4c60f14",
+      "0007.p": "6405f63c62fb6389535ce830b9e525a90f12b08c51ba61089b8f565c13cfdc00",
       "MBAA.exe": "457e9184da2217ce35f8c09d4cfab211b7c399d802ca9c3575ae427c9a3b52b9"
     }
   },
@@ -2115,6 +2118,11 @@
         "CHARACTER_SELECT",
         "REPLAY_FILE_SELECT"
       ]
+    },
+    {
+      "kind": "network-information-and-warakia-name",
+      "date": "2026-10-08",
+      "version": "1.2.0"
     }
   ],
   "vs_result_menu_correction": {
@@ -2208,9 +2216,9 @@
     }
   },
   "merged_from_versions": [
-    "1.1.4"
+    "1.1.5"
   ],
-  "merged_corrections": "v1.1.4 + Roa/Zepia names + AkaAkiha ending alignment",
+  "merged_corrections": "v1.1.5 + SteamNetworkInfo GBK/SimSun + Warakia name correction",
   "v1_1_5_corrections": {
     "roa": {
       "short_name": "米海尔",
@@ -2238,10 +2246,12 @@
       "carrier_cp932_hex": "9df1",
       "reason": "全部旧译名“泽皮亚”已移除，复用其不再被引用的载体槽"
     },
-    "preserved_fix": {
+    "nechaos_ending": {
       "entry": "story/battle/jpn/nechaos_ending.txt",
-      "text": "故障",
-      "ascii_bug_absent": true
+      "old_ascii_text": "Bug",
+      "new_text": "故障",
+      "ascii_bug_absent": true,
+      "reason": "保持多行结局文本的 CP932 双字节边界"
     },
     "changed_0007_entries": [
       "story/battle/jpn/akaakiha_ending.txt",
@@ -2262,5 +2272,255 @@
       "font.fnt",
       "fontl.fnt"
     ]
+  },
+  "validation_status": "offline-and-installer-validated-real-network-pending",
+  "system_code_page": 936,
+  "v1_2_0_corrections": {
+    "warakia_name": {
+      "old_text": "瓦拉奇亚",
+      "new_text": "瓦拉齐亚",
+      "replaced_occurrences": 2,
+      "correct_occurrences_before": 27,
+      "correct_occurrences_after": 29,
+      "changed_entries": [
+        "story/battle/jpn/ciel09.txt"
+      ],
+      "byte_lengths_unchanged": true,
+      "changed_blocks": [
+        {
+          "kind": "MD",
+          "ordinal": 9,
+          "line_numbers": [
+            103,
+            104,
+            105
+          ],
+          "line_bytes": [
+            22,
+            26,
+            25
+          ],
+          "line_start_offsets": [
+            0,
+            24,
+            52
+          ],
+          "segment_bytes_without_control": 72,
+          "final_control_hex": "5c"
+        },
+        {
+          "kind": "MD",
+          "ordinal": 13,
+          "line_numbers": [
+            131,
+            132,
+            133
+          ],
+          "line_bytes": [
+            14,
+            26,
+            31
+          ],
+          "line_start_offsets": [
+            0,
+            16,
+            44
+          ],
+          "segment_bytes_without_control": 70,
+          "final_control_hex": "5c"
+        }
+      ],
+      "old_runtime_hex": "8aa29d668aef8de1",
+      "new_runtime_hex": "8aa29d66edda8de1"
+    },
+    "released_qi_glyph_checks": [
+      {
+        "entry": "font.fnt",
+        "cp932_hex": "edda",
+        "slot": 7115,
+        "glyph_sha256": "09025abbb89b0c579fc2cca97d79f03baf09ebc0b3524d48484e1b2378e82cd5",
+        "matches_intended_glyph": true
+      },
+      {
+        "entry": "fontl.fnt",
+        "cp932_hex": "edda",
+        "slot": 7115,
+        "glyph_sha256": "09025abbb89b0c579fc2cca97d79f03baf09ebc0b3524d48484e1b2378e82cd5",
+        "matches_intended_glyph": true
+      }
+    ],
+    "network_information": {
+      "schema_version": 1,
+      "status": "static-validated-not-game-tested",
+      "source_runtime_sha256": {
+        "0003.p": "9c1ccee984f7bc45fcfe6baa7301890fd4092b3e0c07bc006c34e533c4e23dfd",
+        "0004.p": "fe88b2bc0b8e1727a2a57b92ca4c33a732f2b0b3f2969ccec5093515a4c60f14",
+        "0007.p": "6405f63c62fb6389535ce830b9e525a90f12b08c51ba61089b8f565c13cfdc00",
+        "MBAA.exe": "457e9184da2217ce35f8c09d4cfab211b7c399d802ca9c3575ae427c9a3b52b9"
+      },
+      "output_0004_sha256": "a05860fac585aa9f9c281f2ad8dd32a9da8435a329a57e6ca72beae5a3917c21",
+      "changed_entries": [
+        "Information/jpn/SteamNetworkInfo.ini"
+      ],
+      "entry_before_sha256": "d53bcfda259f06ebefb41c741a972d44975567a8297ea316cd14ffb1f6a88cbb",
+      "entry_after_sha256": "3aae71a638821a70744199374c8368dff5e8e19ec004fe8bdef03c0cd4bd90ef",
+      "translation_source_sha256": "3cc654be935e6bd404982191ff6a7e374b87618466940e7bf40455fde690b9c8",
+      "translated_keys": [
+        "STEAM_NET_RANK_MENU",
+        "STEAM_NET_PLAYER_MENU",
+        "STEAM_NET_RANKING_MENU",
+        "STEAM_NET_RANK_CHARASELECT",
+        "STEAM_NET_RANK_QUICK SEARCH",
+        "STEAM_NET_RANK_CUSTOM SEARCH",
+        "STEAM_NET_RANK_PLAYER INFO",
+        "STEAM_NET_RANK_CUSTOM_GUIDE0",
+        "STEAM_NET_RANK_CUSTOM_GUIDE1",
+        "STEAM_NET_RANK_CUSTOM_GUIDE1_0",
+        "STEAM_NET_RANK_CUSTOM_GUIDE1_1",
+        "STEAM_NET_RANK_CUSTOM_GUIDE2",
+        "STEAM_NET_RANK_CUSTOM_GUIDE2_0",
+        "STEAM_NET_RANK_CUSTOM_GUIDE2_1",
+        "STEAM_NET_RANK_CUSTOM_GUIDE2_2",
+        "STEAM_NET_RANK_CUSTOM_GUIDE3",
+        "STEAM_NET_RANK_CUSTOM_GUIDE3_0",
+        "STEAM_NET_RANK_CUSTOM_GUIDE3_1",
+        "STEAM_NET_RANK_CUSTOM_GUIDE3_2",
+        "STEAM_NET_RANK_CUSTOM_GUIDE3_3",
+        "STEAM_NET_RANK_CUSTOM_GUIDE3_4",
+        "STEAM_NET_RANK_CUSTOM_GUIDE4",
+        "STEAM_NET_RANK_CUSTOM_GUIDE4_0",
+        "STEAM_NET_RANK_CUSTOM_GUIDE4_1",
+        "STEAM_NET_RANK_CUSTOM_GUIDE5",
+        "STEAM_NET_RANK_ROOM_GUIDE",
+        "STEAM_NET_PLAYER_QUICK SEARCH",
+        "STEAM_NET_PLAYER_CUSTOM SEARCH",
+        "STEAM_NET_PLAYER_CREATE ROOM",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE0",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE1",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE1_0",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE1_1",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE1_2",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE1_3",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE1_4",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE1_5",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE2",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE3",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE3_0",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE3_1",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE3_2",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE3_3",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE4",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE4_0",
+        "STEAM_NET_PLAYER_CUSTOM_GUIDE4_1",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM0",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM1",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM2",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM2_0",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM2_1",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM2_2",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM2_3",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM2_4",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM3",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM3_0",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM3_1",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM3_2",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM3_3",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM3_4",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM3_5",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM4",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM4_0",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM4_1",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM4_2",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM4_3",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM4_4",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM5",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM6",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM6_0",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM6_1",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM6_2",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM7",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM7_0",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM7_1",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM7_2",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM7_3",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM8",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM8_0",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM8_1",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM8_2",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM8_3",
+        "STEAM_NET_PLAYER_CREATE_CUSTOM8_4",
+        "STEAM_NET_ROOM_LIST_INFO0",
+        "STEAM_NET_PLAYER_ROOM_INFO0",
+        "STEAM_NET_RANK_PLAYER_INFO0",
+        "STEAM_NET_RANKING_BOARD_INFO0",
+        "STEAM_NET_RANKING_MENU_00",
+        "STEAM_NET_RANKING_MENU_01",
+        "STEAM_NET_RANKING_MENU_02",
+        "STEAM_NET_RANK_ROOM_INFO0",
+        "STEAM_NET_RANK_ROOM_MESSAGE0",
+        "STEAM_NET_RANK_ROOM_MESSAGE1",
+        "KICK",
+        "PASS",
+        "INVITE",
+        "MESSAGE",
+        "RETURN",
+        "STEAM_NET_PLAYER_INFO0",
+        "STEAM_NET_PLAYER_INFO1",
+        "STEAM_NET_PLAYER_INFO2",
+        "STEAM_NET_PLAYER_INFO3",
+        "STEAM_NET_PLAYER_INFO4",
+        "STEAM_NET_PLAYER_INFO5",
+        "STEAM_NET_PLAYER_INFO_GUIDE0",
+        "STEAM_NET_PLAYER_INFO_GUIDE1",
+        "STEAM_NET_PLAYER_MESSAGE0",
+        "STEAM_NET_PLAYER_MESSAGE1",
+        "STEAM_NET_PLAYER_MESSAGE2",
+        "STEAM_NET_PLAYER_MESSAGE3",
+        "STEAM_NET_PLAYER_MESSAGE4",
+        "STEAM_NET_PLAYER_MESSAGE5",
+        "STEAM_NET_PLAYER_MESSAGE6",
+        "STEAM_NET_PLAYER_MESSAGE7",
+        "STEAM_NET_PLAYER_MESSAGE8",
+        "STEAM_NET_PLAYER_MESSAGE9",
+        "STEAM_NET_PLAYER_MESSAGE10",
+        "STEAM_NET_PLAYER_MESSAGE11",
+        "STEAM_NET_PLAYER_MESSAGE12",
+        "STEAM_NET_PLAYER_MESSAGE13",
+        "STEAM_NET_PLAYER_ROOM_GUIDE0",
+        "STEAM_NET_PLAYER_ROOM_GUIDE1",
+        "STEAM_NET_PLAYER_ROOM_GUIDE2",
+        "STEAM_NET_RESULT0",
+        "STEAM_NET_RETURN_MAINMENU",
+        "STEAM_NET_RETURN_NET_MENU"
+      ],
+      "key_count": 126,
+      "font_change": {
+        "before": "MS UI Gothic",
+        "after": "SimSun",
+        "height": 24
+      },
+      "outside_target": "all decrypted package entries byte-identical",
+      "renderer_evidence": {
+        "SteamNetworkInfo_load_calls": [
+          "0x43AB88",
+          "0x43F592"
+        ],
+        "loader": "0x51E740: reads Font and Information into keyed strings",
+        "lookup": "0x51EB81/0x51EB96 -> 0x51E580",
+        "prepare": "0x51EBA4/0x51EBB0 -> 0x51DE00",
+        "draw": "0x51DFB1 -> 0x4EEFE0 -> 0x4EF5E0 -> GetGlyphOutlineA",
+        "measure": "0x4EF490 -> GetGlyphOutlineA",
+        "known_limits": "GBK GDI path still depends on Windows ACP 936"
+      },
+      "real_network_test": "not-performed"
+    },
+    "changed_0004_entries": [
+      "Information/jpn/SteamNetworkInfo.ini"
+    ],
+    "changed_0007_entries": [
+      "story/battle/jpn/ciel09.txt"
+    ],
+    "font_archives_unchanged": true,
+    "real_network_test": "not-performed"
   }
 }
