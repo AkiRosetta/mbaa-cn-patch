@@ -1,11 +1,11 @@
 ﻿{
   "schema_version": 4,
-  "release_id": "mbaa-cn-stable-v1-2-0",
-  "release_version": "1.2.0",
-  "release_title": "MBAA 汉化补丁 稳定版 v1.2.0",
+  "release_id": "mbaa-cn-stable-v1-2-1",
+  "release_version": "1.2.1",
+  "release_title": "MBAA 汉化补丁 稳定版 v1.2.1",
   "game": "MELTY BLOOD Actress Again Current Code (Steam)",
   "payload_directory": "payload",
-  "backup_directory_prefix": "MBAA_CN_Stable_v1_2_0_",
+  "backup_directory_prefix": "MBAA_CN_Stable_v1_2_1_",
   "install_mode": "install only from the complete Steam-original runtime",
   "uninstall_mode": "restore the verified Steam-original backup created during installation",
   "install_profile": {
@@ -46,7 +46,7 @@
       "name": "MBAA.exe",
       "install_payload": {
         "path": "payload/MBAA.exe",
-        "sha256": "457e9184da2217ce35f8c09d4cfab211b7c399d802ca9c3575ae427c9a3b52b9",
+        "sha256": "c0af85f4b1d5be7fcc4666194c40ba05b17e8ef00630518cc1d6e4d72486ad9d",
         "bytes": 1912832
       }
     }
@@ -2059,12 +2059,12 @@
     ]
   },
   "source_release": {
-    "release_id": "mbaa-cn-stable-v1-1-5",
-    "release_version": "1.1.5",
+    "release_id": "mbaa-cn-stable-v1-2-0",
+    "release_version": "1.2.0",
     "payload_sha256": {
       "0003.p": "9c1ccee984f7bc45fcfe6baa7301890fd4092b3e0c07bc006c34e533c4e23dfd",
-      "0004.p": "fe88b2bc0b8e1727a2a57b92ca4c33a732f2b0b3f2969ccec5093515a4c60f14",
-      "0007.p": "6405f63c62fb6389535ce830b9e525a90f12b08c51ba61089b8f565c13cfdc00",
+      "0004.p": "a05860fac585aa9f9c281f2ad8dd32a9da8435a329a57e6ca72beae5a3917c21",
+      "0007.p": "c21c87347fb81884076802d6261bc8f236322946148fec9ddc6d27a66f4e87c1",
       "MBAA.exe": "457e9184da2217ce35f8c09d4cfab211b7c399d802ca9c3575ae427c9a3b52b9"
     }
   },
@@ -2123,6 +2123,11 @@
       "kind": "network-information-and-warakia-name",
       "date": "2026-10-08",
       "version": "1.2.0"
+    },
+    {
+      "kind": "training-battle-setting-label",
+      "date": "2026-12-04",
+      "version": "1.2.1"
     }
   ],
   "vs_result_menu_correction": {
@@ -2216,9 +2221,10 @@
     }
   },
   "merged_from_versions": [
-    "1.1.5"
+    "1.1.5",
+    "1.2.0"
   ],
-  "merged_corrections": "v1.1.5 + SteamNetworkInfo GBK/SimSun + Warakia name correction",
+  "merged_corrections": "v1.2.0 + training menu BATTLE SETTING label restored",
   "v1_1_5_corrections": {
     "roa": {
       "short_name": "米海尔",
@@ -2522,5 +2528,25 @@
     ],
     "font_archives_unchanged": true,
     "real_network_test": "not-performed"
+  },
+  "v1_2_1_corrections": {
+    "training_battle_setting_label": {
+      "offset": "0x1877D8",
+      "capacity": 16,
+      "before_hex": "97b4916c8cdb93430000000000000000",
+      "after_hex": "424154544c452053455454494e470000",
+      "before_display_english_font": "I C",
+      "after_display": "BATTLE SETTING",
+      "changed_bytes": 14,
+      "matches_steam_clean": true
+    },
+    "changed_payloads": [
+      "MBAA.exe"
+    ],
+    "unchanged_payloads": [
+      "0003.p",
+      "0004.p",
+      "0007.p"
+    ]
   }
 }
